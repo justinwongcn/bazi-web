@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>排盘结果 - tyme4go</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>排盘结果</h1>
+    <p class="sub">基于 tyme4go 计算四柱八字</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>输入信息</h2>
+      <p>公历：{{.Input.Year}}年{{.Input.Month}}月{{.Input.Day}}日 {{printf "%02d" .Input.Hour}}:{{printf "%02d" .Input.Minute}}（{{.Input.TZ}}）</p>
+      <p>标准时间：{{ .SolarTimeStr }}</p>
+      <p>农历：{{ .LunarDayStr }}</p>
+    </section>
+
+    <section class="card">
+      <h2>四柱八字</h2>
+      <div class="bazi">
+        <div class="pillar">
+          <div class="label">年柱</div>
+          <div class="value">{{.YearPillar}}</div>
+          <div class="sub">{{.YearStem}} / {{.YearBranch}}</div>
+        </div>
+        <div class="pillar">
+          <div class="label">月柱</div>
+          <div class="value">{{.MonthPillar}}</div>
+          <div class="sub">{{.MonthStem}} / {{.MonthBranch}}</div>
+        </div>
+        <div class="pillar">
+          <div class="label">日柱</div>
+          <div class="value">{{.DayPillar}}</div>
+          <div class="sub">{{.DayStem}} / {{.DayBranch}}</div>
+        </div>
+        <div class="pillar">
+          <div class="label">时柱</div>
+          <div class="value">{{.HourPillar}}</div>
+          <div class="sub">{{.HourStem}} / {{.HourBranch}}</div>
+        </div>
+      </div>
+      <p class="big">合计八字：{{ .EightCharStr }}</p>
+      <p>星座：{{ .Constellation }}</p>
+    </section>
+
+    <section class="card">
+      <h2>更多信息</h2>
+      <ul class="info">
+        <li>胎元：{{ .FetalOrigin }}</li>
+        <li>胎息：{{ .FetalBreath }}</li>
+        <li>命宫：{{ .OwnSign }}</li>
+        <li>身宫：{{ .BodySign }}</li>
+        <li>纳音：{{ .Sound }}</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn" href="/">返回重新计算</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://github.com/6tail/tyme4go" target="_blank" rel="noreferrer">tyme4go</a></p>
+  </footer>
+</body>
+</html>
