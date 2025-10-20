@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>在线排八字 - tyme4go</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>在线排八字</h1>
+    <p class="sub">基于 tyme4go，输入出生时间计算四柱八字</p>
+  </header>
+
+  {{ if .Error }}
+  <div class="alert">{{ .Error }}</div>
+  {{ end }}
+
+  <main>
+    <form class="card" method="post" action="/bazi">
+      <div class="row">
+        <label>公历日期</label>
+        <div class="inputs">
+          <input type="number" name="year" placeholder="年" value="{{.Input.Year}}" required min="1" step="1">
+          <span>年</span>
+          <input type="number" name="month" placeholder="月" value="{{.Input.Month}}" required min="1" max="12" step="1">
+          <span>月</span>
+          <input type="number" name="day" placeholder="日" value="{{.Input.Day}}" required min="1" max="31" step="1">
+          <span>日</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>时间</label>
+        <div class="inputs">
+          <input type="number" name="hour" placeholder="时" value="{{.Input.Hour}}" required min="0" max="23" step="1">
+          <span>时</span>
+          <input type="number" name="minute" placeholder="分" value="{{.Input.Minute}}" required min="0" max="59" step="1">
+          <span>分</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>时区</label>
+        <div class="inputs">
+          <select name="tz">
+            <option value="Asia/Shanghai" {{ if eq .Input.TZ "Asia/Shanghai"}}selected{{end}}>Asia/Shanghai (UTC+8)</option>
+            <option value="UTC" {{ if eq .Input.TZ "UTC"}}selected{{end}}>UTC</option>
+            <option value="Asia/Tokyo" {{ if eq .Input.TZ "Asia/Tokyo"}}selected{{end}}>Asia/Tokyo (UTC+9)</option>
+            <option value="America/New_York" {{ if eq .Input.TZ "America/New_York"}}selected{{end}}>America/New_York (UTC-5/4)</option>
+            <option value="Europe/London" {{ if eq .Input.TZ "Europe/London"}}selected{{end}}>Europe/London (UTC±0/1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">开始排盘</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>Powered by <a href="https://github.com/6tail/tyme4go" target="_blank" rel="noreferrer">tyme4go</a></p>
+  </footer>
+</body>
+</html>
